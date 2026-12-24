@@ -15,7 +15,21 @@ Full Stack Development (MT2 Practical Examination) — Repository: `fsd3-mt2`
 | **Dashboard API** | https://fsd3-mt2-backend-mbld.onrender.com/api/dashboard |
 | **Complaints API** | https://fsd3-mt2-backend-mbld.onrender.com/api/complaints |
 
-> **Note:** On Render's free tier, the backend service sleeps after inactivity and may take ~30–50 seconds to wake on the first request. Ensure MongoDB Atlas **Network Access** allows `0.0.0.0/0` so Render can connect to `CampusComplaintDB`.
+> **Status:** Both the Render frontend and backend (connected to MongoDB Atlas `CampusComplaintDB`) are **live and verified end-to-end**. On Render's free tier, the backend sleeps after inactivity and may take ~30–50 seconds to wake on the first request.
+
+## Screenshots
+
+### 1. Dashboard
+![Dashboard](./screenshots/01-dashboard.png)
+
+### 2. Submit Complaint
+![Submit Complaint](./screenshots/02-submit-complaint.png)
+
+### 3. All Complaints (Search, Filter & Inline Status Management)
+![All Complaints](./screenshots/03-all-complaints.png)
+
+### 4. Complaint Details & Status Update
+![Complaint Details](./screenshots/04-complaint-details.png)
 
 ## Technology Stack
 - **Frontend:** React.js (Vite), React Router, Fetch API
@@ -63,6 +77,11 @@ fsd3-mt2/
 │   ├── .gitignore
 │   ├── package.json
 │   └── server.js
+├── screenshots/
+│   ├── 01-dashboard.png
+│   ├── 02-submit-complaint.png
+│   ├── 03-all-complaints.png
+│   └── 04-complaint-details.png
 ├── render.yaml
 ├── .gitignore
 └── README.md
