@@ -5,6 +5,18 @@ Full Stack Development (MT2 Practical Examination) — Repository: `fsd3-mt2`
 **Student:** Akshat Agarwal  
 **Roll Number:** 2500320100136
 
+## Live Deployment & Repository Links
+| Resource | URL |
+| -------- | --- |
+| **GitHub Repository** | https://github.com/AKSHAT-AGG-hub/fsd3-mt2 |
+| **Frontend (Render Static Site)** | https://fsd3-mt2-frontend-mbld.onrender.com |
+| **Backend API (Render Web Service)** | https://fsd3-mt2-backend-mbld.onrender.com |
+| **API Health Check** | https://fsd3-mt2-backend-mbld.onrender.com/api/health |
+| **Dashboard API** | https://fsd3-mt2-backend-mbld.onrender.com/api/dashboard |
+| **Complaints API** | https://fsd3-mt2-backend-mbld.onrender.com/api/complaints |
+
+> **Note:** On Render's free tier, the backend service sleeps after inactivity and may take ~30–50 seconds to wake on the first request. Ensure MongoDB Atlas **Network Access** allows `0.0.0.0/0` so Render can connect to `CampusComplaintDB`.
+
 ## Technology Stack
 - **Frontend:** React.js (Vite), React Router, Fetch API
 - **Backend:** Node.js, Express.js
@@ -127,16 +139,21 @@ Frontend runs at `http://localhost:5173`.
 
 This repository includes a `render.yaml` Blueprint for deploying both services:
 
-1. **Backend Web Service (`fsd3-mt2-backend`)**
+1. **Backend Web Service (`fsd3-mt2-backend-mbld`)**
+   - Live URL: https://fsd3-mt2-backend-mbld.onrender.com
    - Root Directory: `backend`
    - Build Command: `npm install`
    - Start Command: `npm start`
-   - Environment Variables: `MONGO_URI` (your MongoDB Atlas URI), `NODE_ENV=production`
-2. **Frontend Static Site (`fsd3-mt2-frontend`)**
+   - Health Check Path: `/api/health`
+   - Environment Variables: `MONGO_URI` (MongoDB Atlas connection string), `NODE_ENV=production`
+   - Optional: `FRONTEND_URL` (comma-separated allowed origins; leave empty to allow all origins)
+   - **MongoDB Atlas Prerequisite:** Under **Security → Network Access**, add `0.0.0.0/0` (Allow Access from Anywhere) so Render's outbound IPs can reach your cluster.
+2. **Frontend Static Site (`fsd3-mt2-frontend-mbld`)**
+   - Live URL: https://fsd3-mt2-frontend-mbld.onrender.com
    - Root Directory: `frontend`
    - Build Command: `npm install && npm run build`
    - Publish Directory: `dist`
-   - Environment Variables: `VITE_API_URL=https://<your-backend-service>.onrender.com/api`
+   - Environment Variables: `VITE_API_URL=https://fsd3-mt2-backend-mbld.onrender.com/api`
    - Redirect/Rewrite Rule: `/*` → `/index.html` (Rewrite) for client-side React Router paths.
 
 ## GitHub Submission Checklist
